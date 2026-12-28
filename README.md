@@ -42,7 +42,7 @@ flowchart LR
 - **Audit evidence from every run.** Each run produces a bundle: the plan, raw scanner JSON, a Markdown report, and a manifest that records the commit, tool versions and SHA-256 hashes of the mapping, the evaluator and every Rego file. The apply step re-checks those hashes before it runs.
 - **Exceptions with accountability.** Every waived finding needs a reason, an owner and an expiry date, and it still shows up in the report.
 - **A hardened pipeline.** Tools are pinned by checksum and actions by commit SHA. The token is read-only, CI holds no cloud credentials, gate logic is covered by CODEOWNERS, and `main` requires 5 passing checks.
-- **Tested end to end.** CI runs 120 Python tests (774 cases once parametrised) and 37 Rego tests. I found and fixed a wrapper bug that silently dropped every tfsec finding, then added a test so it can't come back.
+- **Tested end to end.** CI runs 131 Python tests (849 cases once parametrised) and 37 Rego tests. I found and fixed a wrapper bug that silently dropped every tfsec finding, then added a test so it can't come back.
 
 #### Identity & access · `designed`
 
