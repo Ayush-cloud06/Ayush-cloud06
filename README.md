@@ -5,14 +5,16 @@
 **Cloud Security & GRC Engineer**<br>
 AWS · Terraform · Policy-as-Code · ISO/IEC 27001
 
-Asansol, India · Open to remote<br>
-[official.ayush.066@gmail.com](mailto:official.ayush.066@gmail.com) · [ayushcloud.dev](https://www.ayushcloud.dev/) · [github.com/Ayush-cloud06](https://github.com/Ayush-cloud06) · [LinkedIn](https://www.linkedin.com/in/ayush-yadav-5b8578364/)
+Asansol, India · Remote · Open to freelance and contract work<br>
+[ayush@ayushcloud.dev](mailto:ayush@ayushcloud.dev) · [ayushcloud.dev](https://www.ayushcloud.dev/) · [LinkedIn](https://www.linkedin.com/in/ayush-yadav-5b8578364/)
 
 </div>
 
 ---
 
-I turn compliance requirements into Terraform, OPA/Rego policies and CI gates that leave audit evidence behind. I'm an ISO/IEC 27001:2022 Lead Implementer (TÜV SÜD) and an AWS Solutions Architect – Associate, currently preparing for AWS Security – Specialty.
+I turn compliance requirements into Terraform, OPA/Rego policies and CI gates that leave audit evidence behind. I hold **AWS Certified Security – Specialty**, **ISO/IEC 27001:2022 Lead Implementer (TÜV SÜD)** and **AWS Solutions Architect – Associate**.
+
+**What I can help with:** AWS security baselines in Terraform · policy-as-code gates for pull requests · ISO 27001, SOC 2 and NIS2 readiness work that is backed by working controls, not only documents.
 
 ## Featured project
 
@@ -25,7 +27,7 @@ I turn compliance requirements into Terraform, OPA/Rego policies and CI gates th
 flowchart LR
     PR[Pull request] --> P[terraform plan<br/>mock credentials]
     P --> S[Checkov · OPA · tfsec]
-    S --> E[Evaluator<br/>38 ISO 27001 controls]
+    S --> E[Evaluator<br/>38 controls]
     E -->|any HIGH| F[Fail]
     E -->|any MEDIUM| A[Human approval]
     E -->|LOW only| OK[Pass]
@@ -34,13 +36,13 @@ flowchart LR
 
 #### DevSecOps pipeline · `runs in CI`
 
-- **Policy gate on every pull request.** Checkov and OPA/conftest read the Terraform plan JSON, tfsec reads the source, and a Python evaluator maps every finding to one of **38 controls** referenced to ISO/IEC 27001:2022 Annex A.
-- **Three-way, fail-closed decision.** HIGH fails the build; MEDIUM pauses at a GitHub environment until a human approves; LOW passes. Missing, malformed or empty scanner output counts as a failure, and an unmapped finding defaults to MEDIUM so a person always reviews it.
+- **Policy gate on every pull request.** Checkov and OPA/conftest read the Terraform plan JSON, and tfsec reads the source. A Python evaluator maps every finding to one of **38 controls**, which reference **16 ISO/IEC 27001:2022 Annex A controls** and SOC 2 criteria.
+- **Three-way, fail-closed decision.** HIGH fails the build. MEDIUM holds the (simulated) apply at a GitHub environment until a human approves. LOW passes. Missing, malformed or empty scanner output counts as a failure, and an unmapped finding defaults to MEDIUM so a person always reviews it.
 - **Proof that the gate catches problems.** A deliberately insecure workload (public S3, open SSH, IMDSv1, no encryption, open NACL) has to fail with specific controls reported by specific tools, otherwise CI goes red.
 - **Audit evidence from every run.** Each run produces a bundle: the plan, raw scanner JSON, a Markdown report, and a manifest that records the commit, tool versions and SHA-256 hashes of the mapping, the evaluator and every Rego file. The apply step re-checks those hashes before it runs.
 - **Exceptions with accountability.** Every waived finding needs a reason, an owner and an expiry date, and it still shows up in the report.
 - **A hardened pipeline.** Tools are pinned by checksum and actions by commit SHA. The token is read-only, CI holds no cloud credentials, gate logic is covered by CODEOWNERS, and `main` requires 5 passing checks.
-- **Tested end to end.** CI runs 48 Python tests and 37 Rego tests. I found and fixed a wrapper bug that silently dropped every tfsec finding, then added a test so it can't come back.
+- **Tested end to end.** CI runs 120 Python tests (774 cases once parametrised) and 37 Rego tests. I found and fixed a wrapper bug that silently dropped every tfsec finding, then added a test so it can't come back.
 
 #### Identity & access · `designed`
 
@@ -54,7 +56,7 @@ flowchart LR
 - **ISO/IEC 27001:2022 ISMS.** Scope, information security policy, risk methodology and criteria, a register of **13 risks** scored 5×5 (inherent, current and target), plus a treatment plan and an acceptance log. One control (A.8.24, S3 encryption) is traced end to end: risk → requirement → Terraform → test → CI evidence.
 - **SOC 2.** System description, Trust Services Criteria scoping (Security, Availability and Confidentiality in scope; Processing Integrity and Privacy out, with reasons), control matrix and 7 policies. The readiness assessment concludes the company is **not ready for a Type I** and explains why.
 - **NIS2.** Applicability assessment under Germany's NIS2UmsuCG/BSIG: with 24 staff, Ayka is below the threshold but still inherits NIS2 duties through customers' supply-chain requirements. Includes an Art. 21 gap assessment and an Art. 23 incident-reporting procedure.
-- **GDPR.** Art. 30 record of processing, Art. 28 processor register, and Art. 32 measures for identity and segregation of duties. I found that the region SCP (`ap-south-1`) contradicts the EU data-residency target and logged it as a risk.
+- **GDPR.** Art. 30 record of processing, Art. 28 processor register, and Art. 32 measures for identity and segregation of duties. I found that the region SCP allowed `ap-south-1`, which contradicted the EU data-residency target. I logged it as a risk, then moved every Terraform root and the SCP to `eu-central-1` and recorded the change in an ADR.
 
 ## Other projects
 
@@ -67,18 +69,17 @@ flowchart LR
   - 15 alarms for CIS AWS Foundations v3.0.0 controls 4.1–4.15.
 - Every control maps to CIS, ISO 27001 and NIST CSF with an evidence command an auditor can run. CI runs 27 `terraform test` cases against a mocked provider, plus Checkov → SARIF, TFLint and gitleaks.
 
-<details>
-<summary><b>Earlier projects</b></summary>
-<br>
+### Policy-as-code toolkit · three repos that work together
 
-| Project | What it does | Stack |
+| Project | Where it acts | What it does |
 | :-- | :-- | :-- |
-| [Compliance-Gated Deployment Pipeline](https://github.com/Ayush-cloud06/Compliance-Gated-Deployment-Pipeline) | Checkov before apply, human-approved apply over OIDC, Prowler + OPA after, evidence in versioned S3 | GitHub Actions · OIDC · Prowler · OPA |
-| [AWS Automated Remediation Guardrails](https://github.com/Ayush-cloud06/aws-automated-remediation-guardrails) | Config and GuardDuty findings trigger Lambda fixes: block public S3, revoke open SSH, delete root keys | EventBridge · Lambda · SNS |
-| [Cloud Policy Engine](https://github.com/Ayush-cloud06/Cloud-Policy-Engine) | Rego rules for Terraform plans and live AWS state | OPA · Rego |
-| [Cloud Security Compliance Automation](https://github.com/Ayush-cloud06/cloud-security-compliance-automation) | IAM access-key and S3 ACL audits with CSV/JSON evidence | Python · boto3 |
+| [Cloud Policy Engine](https://github.com/Ayush-cloud06/Cloud-Policy-Engine) | Before deploy | OPA/Rego library: 23 rules for Terraform plans and 5 for runtime inventory snapshots, each mapped to ISO 27001 Annex A, with a fail-closed pass / warn / fail decision. 76 Rego tests and a 95% coverage gate in CI. |
+| [Cloud Security & Compliance Automation](https://github.com/Ayush-cloud06/cloud-security-compliance-automation) | At runtime | Python (boto3) CLI that audits IAM and S3 against 10 ISO 27001 controls, writes JSON/CSV/Markdown evidence with a SHA-256 manifest, and offers one allow-listed, dry-run-first remediation. 46 tests, ≥90% coverage enforced. |
+| [AWS Automated Remediation Guardrails](https://github.com/Ayush-cloud06/aws-automated-remediation-guardrails) | After a finding | Terraform stack: AWS Config findings trigger dry-run-first Lambda fixes (S3 public access block, revoke internet SSH) and an alert when a root access key is created. Plans go through the Policy Engine in CI, and an insecure workload has to fail with 10 named findings. |
 
-</details>
+## How I build
+
+I design the controls, write the requirements and tests, and review and verify every change. I use AI coding agents to implement faster, and I check every claim in these READMEs against CI output, so the numbers above are the ones the pipelines report.
 
 ## Technical skills
 
@@ -89,11 +90,12 @@ flowchart LR
 | **IaC & CI/CD** | Terraform (modules, feature flags, `terraform test`, TFLint), GitHub Actions, OIDC federation, environments & rulesets |
 | **Policy & scanning** | OPA/Rego (conftest), Checkov, tfsec, Prowler, gitleaks |
 | **GRC** | ISO/IEC 27001:2022, SOC 2 (TSC), NIS2 / BSIG, GDPR, CIS AWS Foundations, NIST CSF 2.0 |
-| **Languages** | Python (boto3, pytest), Bash, HCL, Rego · Docker (basic) |
+| **Languages** | Python (boto3, pytest, moto), Bash, HCL, Rego · Docker (basic) |
 
 ## Certifications
 
 | Certification | Issuer | Date |
 | :-- | :-- | :-- |
+| AWS Certified Security – Specialty (SCS-C03) | Amazon Web Services | Nov 2026 |
 | ISO/IEC 27001:2022 Lead Implementer | TÜV SÜD · Cert. No. IN/62172/645925 | Sep 2026 |
 | AWS Certified Solutions Architect – Associate | Amazon Web Services | Jul 2026 · valid to Jul 2029 |
