@@ -6,11 +6,11 @@
 
 ### What I can help with
 
-<img src="assets/icon-shield.svg" width="20" align="top" alt="">&nbsp; **Secure an AWS account:** logging, alarms, encryption and tightly limited access, all in Terraform.
+<img src="assets/icon-shield.svg" width="24" align="absmiddle" alt="">&nbsp; **Secure an AWS account:** logging, alarms, encryption and tightly limited access, all in Terraform.
 
-<img src="assets/icon-gate.svg" width="20" align="top" alt="">&nbsp; **Check Terraform changes:** risky changes get caught in the pull request, before they reach your cloud.
+<img src="assets/icon-gate.svg" width="24" align="absmiddle" alt="">&nbsp; **Check Terraform changes:** risky changes get caught in the pull request, before they reach your cloud.
 
-<img src="assets/icon-doc.svg" width="20" align="top" alt="">&nbsp; **Prepare for ISO 27001, SOC 2 or NIS2:** gap assessments and documents, plus the working controls behind them.
+<img src="assets/icon-doc.svg" width="24" align="absmiddle" alt="">&nbsp; **Prepare for ISO 27001, SOC 2 or NIS2:** gap assessments and documents, plus the working controls behind them.
 
 ### Projects
 
