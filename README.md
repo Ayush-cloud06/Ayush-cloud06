@@ -97,5 +97,5 @@ I design the controls, write the requirements and tests, and review and verify e
 | Certification | Issuer | Date |
 | :-- | :-- | :-- |
 | AWS Certified Security – Specialty (SCS-C03) | Amazon Web Services · [Verify](https://cp.certmetrics.com/amazon/en/public/verify/credential/e51d5351ad844233b107bf2f45744e19) | Nov 2026 · valid to Nov 2029 |
-| ISO/IEC 27001:2022 Lead Implementer | TÜV SÜD · Cert. No. IN/62172/645925 | Sep 2026 |
+| ISO/IEC 27001:2022 Lead Implementer | TÜV SÜD · Cert. No. IN/62172/645925 · [View on LinkedIn](https://www.linkedin.com/in/ayush-yadav-5b8578364/details/certifications/) | Sep 2026 |
 | AWS Certified Solutions Architect – Associate | Amazon Web Services · [Verify](https://cp.certmetrics.com/amazon/en/public/verify/credential/cc288d04e6cd40e89f87988c0d546b5d) | Jul 2026 · valid to Jul 2029 |
